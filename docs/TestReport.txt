@@ -1,0 +1,67 @@
+EMPLOYEE MANAGEMENT AND PAYROLL SYSTEM - TEST REPORT
+Generated: 2026-12-11T20:24:33.744958800
+Total executed cases: 61 | Passed: 61 | Failed: 0
+Note: every PASS row below was executed in this run.
+
+ID         MODULE      DESCRIPTION                                                EXPECTED RESULT                          ACTUAL RESULT                                  STATUS
+TC-LG-01   Login       Valid admin login admin/admin123                           Session with ADMIN role                  matched expected outcome                       PASS
+TC-LG-02   Login       Invalid admin password                                     EMSException: Invalid username or pas... Invalid username or password.                  PASS
+TC-LG-03   Login       Valid employee login e<id>/emp123                          Session with EMPLOYEE role               matched expected outcome                       PASS
+TC-LG-04   Login       Invalid employee login (wrong password)                    EMSException: Invalid username or pas... Invalid username or password.                  PASS
+TC-LG-05   Login       Empty username                                             EMSException: Username must not be em... Username must not be empty.                    PASS
+TC-LG-06   Login       Empty password                                             EMSException: Password must not be em... Password must not be empty.                    PASS
+TC-LG-07   Access      Employee session reports employee id only                  Session employeeId equals the registe... matched expected outcome                       PASS
+TC-LG-08   Access      Admin session reports no employee id                       Session employeeId equals -1             matched expected outcome                       PASS
+TC-LG-09   Access      Employee session cannot resolve other employees through... Session references only its own Emplo... matched expected outcome                       PASS
+TC-LG-10   Logout      Login is stateless: a fresh session works after logout     New admin session authenticates again    matched expected outcome                       PASS
+TC-EMP-01  Employee    Add a new employee with valid details                      Employee stored with generated id        matched expected outcome                       PASS
+TC-EMP-02  Employee    Add duplicate employee ID                                  EMSException: Employee ID ... already... Employee ID 1001 already exists. Please cho... PASS
+TC-EMP-03  Employee    Add employee with missing name                             EMSException about the empty name        Employee/Admin name must not be empty.         PASS
+TC-EMP-04  Employee    Add employee with invalid email                            EMSException about the email format      Invalid email: 'nope' (expected format name... PASS
+TC-EMP-05  Employee    Add employee with invalid phone                            EMSException about the phone format      Invalid phone number: '12ab' (only digits, ... PASS
+TC-EMP-06  Employee    Add employee with negative salary                          EMSException: Basic salary must be a ... Basic salary must be a positive number (got... PASS
+TC-EMP-07  Employee    View employee list                                         List shows the stored employee           matched expected outcome                       PASS
+TC-EMP-08  Employee    Search by employee ID                                      Lookup resolves the stored employee      matched expected outcome                       PASS
+TC-EMP-09  Employee    Search by partial, uppercase employee name                 Name search finds the employee           matched expected outcome                       PASS
+TC-EMP-10  Employee    Update employee information                                New designation/salary stored, id unc... matched expected outcome                       PASS
+TC-EMP-11  Employee    Delete employee                                            Record removed from the store            matched expected outcome                       PASS
+TC-EMP-12  Employee    Search for nonexistent employee by ID                      Lookup resolves to empty                 matched expected outcome                       PASS
+TC-EMP-13  Employee    Delete a nonexistent employee                              EMSException: No employee found ...      Cannot delete: employee ID 98765 does not e... PASS
+TC-EMP-14  Employee    Name search with no match returns empty list               Empty result list                        matched expected outcome                       PASS
+TC-EMP-15  Employee    List stays consistent after all operations                 Empty list after the single deletion     matched expected outcome                       PASS
+TC-ATT-01  Attendance  Mark attendance as PRESENT                                 One PRESENT record stored for today      matched expected outcome                       PASS
+TC-ATT-02  Attendance  Mark attendance as ABSENT                                  One ABSENT record stored for yesterday   matched expected outcome                       PASS
+TC-ATT-03  Attendance  Mark attendance for a nonexistent employee                 EMSException: No employee found ...      No employee found with ID 9999.                PASS
+TC-ATT-04  Attendance  Duplicate attendance for the same date corrects instead... Still two records, today remains PRESENT matched expected outcome                       PASS
+TC-ATT-05  Attendance  Update attendance status                                   Record shows PRESENT after re-marking    matched expected outcome                       PASS
+TC-ATT-06  Attendance  View individual attendance history                         Four records, all belonging to this e... matched expected outcome                       PASS
+TC-ATT-07  Attendance  View monthly attendance records                            Month view contains the four marked days matched expected outcome                       PASS
+TC-ATT-08  Attendance  Attendance percentage calculation                          75.00 percent (3 present of 4 recorded)  matched expected outcome                       PASS
+TC-ATT-09  Attendance  Invalid date: future day                                   EMSException: future date not allowed    Attendance cannot be marked for a future da... PASS
+TC-ATT-10  Attendance  Invalid date: before joining date                          EMSException: date before joining        Attendance date 2022-07-31 is before the jo... PASS
+TC-ATT-11  Attendance  Attendance persists after restart                          Reloaded context still holds four rec... matched expected outcome                       PASS
+TC-ATT-12  Attendance  Repository reload keeps records                            Repository count equals four             matched expected outcome                       PASS
+TC-PAY-01  Payroll     Generate payroll for an existing employee                  Payroll stored for the current month     matched expected outcome                       PASS
+TC-PAY-02  Payroll     Generate payroll for a nonexistent employee                EMSException: No employee found ...      No employee found with ID 9999.                PASS
+TC-PAY-03  Payroll     HRA equals 20% of basic (BigDecimal)                       10000.00 exactly                         matched expected outcome                       PASS
+TC-PAY-04  Payroll     DA equals 10% of basic (BigDecimal)                        5000.00 exactly                          matched expected outcome                       PASS
+TC-PAY-05  Payroll     Gross salary calculation (BigDecimal)                      67850.00 exactly                         matched expected outcome                       PASS
+TC-PAY-06  Payroll     Net salary calculation (BigDecimal)                        61650.00 exactly                         matched expected outcome                       PASS
+TC-PAY-07  Payroll     Negative extra deductions rejected                         EMSException: Deductions must not be ... Deductions must not be negative (got -10.0).   PASS
+TC-PAY-08  Payroll     Negative extra allowances rejected                         EMSException: Allowances must not be ... Allowances must not be negative (got -10.0).   PASS
+TC-PAY-09  Payroll     Duplicate monthly payroll prevented                        EMSException: already generated ...      Payroll for employee 1001 was already gener... PASS
+TC-PAY-10  Payroll     Salary slip generation                                     Slip contains company, employee, net ... matched expected outcome                       PASS
+TC-PAY-11  Payroll     Salary slip export to .txt file                            File exists and contains the net salary  matched expected outcome                       PASS
+TC-PAY-12  Payroll     Payroll history views                                      History, monthly view and per-employe... matched expected outcome                       PASS
+TC-PAY-13  Payroll     Attendance-based payable basic (BigDecimal)                33333.33 exactly (2 present of 3 reco... matched expected outcome                       PASS
+TC-PAY-14  Payroll     Adjusted net equals gross minus deductions exactly         compareTo(...) == 0                      matched expected outcome                       PASS
+TC-PAY-15  Payroll     Payroll persists after restart                             Both records reload with identical ne... matched expected outcome                       PASS
+TC-FS-01   Storage     First-time launch with missing data files                  Application starts with empty stores ... matched expected outcome                       PASS
+TC-FS-02   Storage     Missing data file loads as empty store                     Repository count equals zero             matched expected outcome                       PASS
+TC-FS-03   Storage     Empty (zero-record) data file loads safely                 Default admin is seeded once and coun... matched expected outcome                       PASS
+TC-FS-04   Storage     Saving a new record persists to disk                       Fresh repository reloads the employee    matched expected outcome                       PASS
+TC-FS-05   Storage     Updating a saved record persists                           Reloaded employee shows the new salary   matched expected outcome                       PASS
+TC-FS-06   Storage     Deleting a record persists                                 Reloaded repository no longer finds t... matched expected outcome                       PASS
+TC-FS-07   Storage     Restarting loads previously saved data                     Reloaded context and employee data fi... matched expected outcome                       PASS
+TC-FS-08   Storage     Corrupted serialized file handled safely                   Store loads empty, a .corrupt backup ... matched expected outcome                       PASS
+TC-FS-09   Storage     Production context loads all five data files for Main      Startup summary reports every store      matched expected outcome                       PASS

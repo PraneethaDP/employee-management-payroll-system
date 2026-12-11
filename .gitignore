@@ -1,0 +1,11 @@
+# Compiled output and compiler bookkeeping
+out/
+
+# Runtime data files may contain personal employee information - never upload
+data/
+slips/
+
+# Local editor/OS noise
+*.log
+Thumbs.db
+.DS_Store
